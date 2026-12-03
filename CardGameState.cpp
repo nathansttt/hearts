@@ -767,7 +767,7 @@ HashState *CardGameState::getHashState(HashState *mem)
 		return 0;
 	HashState *hs;
 	cardHashState *cHS;
-	CardPlayer *p[6];
+	Player *p[6];
 	uint64_t hands[6];
 
 	if (mem)
@@ -787,7 +787,7 @@ HashState *CardGameState::getHashState(HashState *mem)
 	cHS->numCards = 0;
 	for (int w = 0; w < cHS->nump; w++)
 	{
-		p[w] = (CardPlayer*)getPlayer(w);
+		p[w] = getPlayer(w);
 		cHS->cards[w] = 0;
 		cHS->pts[w] = (int)score(w);//(int)p[w]->score(w);//taken[w].count()/cHS->nump;//
 

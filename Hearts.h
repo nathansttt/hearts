@@ -120,7 +120,7 @@ public:
 	virtual void selectPassCards(int dir, card &a, card &b, card &c) = 0;
 };
 
-class HeartsDucker : public CardPlayer, HeartsPlayer {
+class HeartsDucker : public CardPlayer, public HeartsPlayer {
 public:
 	HeartsDucker() :CardPlayer(0) {}
 	const char *getName() { return "HeartsDucker"; }
@@ -130,7 +130,7 @@ public:
 	virtual double score(unsigned int who) { return g->score(who); }
 };
 
-class HeartsShooter : public CardPlayer, HeartsPlayer {
+class HeartsShooter : public CardPlayer, public HeartsPlayer {
 public:
 	HeartsShooter() :CardPlayer(0) {}
 	const char *getName() { return "HeartsShooter"; }
@@ -159,7 +159,7 @@ private:
 	mt_random rand;
 };
 
-class SimpleHeartsPlayer : public CardPlayer, HeartsPlayer, public UCTModule {
+class SimpleHeartsPlayer : public CardPlayer, public HeartsPlayer, public UCTModule {
 public:
 	SimpleHeartsPlayer(Algorithm *alg);//, tScoreUtility u);
 	void selectPassCards(int dir, card &a, card &b, card &c);
@@ -218,7 +218,7 @@ public:
 	virtual const char *GetModuleName() { return "SafeSimple"; }
 };
 
-class HeartsCardPlayer : public CardPlayer, HeartsPlayer {
+class HeartsCardPlayer : public CardPlayer, public HeartsPlayer {
 public:
 	HeartsCardPlayer(Algorithm *alg) :CardPlayer(alg) { }
 	Player *clone() const { return new HeartsCardPlayer(algorithm); }
