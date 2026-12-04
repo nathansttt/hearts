@@ -2331,7 +2331,7 @@ HashState *HeartsGameState::getHashState(HashState *)
 		return 0;
 	HashState *hs = new HashState();
 	cardHashState *cHS = new cardHashState();
-	CardPlayer *p[6];
+	Player *p[6];
 	unsigned long long hands[6];
 
 	hs->ghs = cHS;
@@ -2340,7 +2340,7 @@ HashState *HeartsGameState::getHashState(HashState *)
 
 	for (int w = 0; w < cHS->nump; w++)
 	{
-		p[w] = (CardPlayer*)getPlayer(w);
+		p[w] = getPlayer(w);
 		cHS->cards[w] = 0;//p->cards.getHand();
 		cHS->pts[w] = (int)p[w]->score(w);
 		cHS->numCards = (cHS->numCards<<16)|
@@ -2823,6 +2823,18 @@ void HeartsShooter::selectPassCards(int dir, card &a, card &b, card &c)
 	} while ((c == b) && (c == a));
 }
 
+static void SelectPassCards(Player *player, int passDir, card &a, card &b, card &c)
+{
+	HeartsPlayer *hp = dynamic_cast<HeartsPlayer*>(player);
+	assert(hp != 0);
+	if (hp == 0)
+	{
+		fprintf(stderr, "Error: player does not implement HeartsPlayer\n");
+		exit(1);
+	}
+	hp->selectPassCards(passDir, a, b, c);
+}
+
 cardProbData iiHeartsState::cpd;
 //("/Users/nathanst/Desktop/model.txt");
 
@@ -3014,7 +3026,7 @@ GameState *iiHeartsState::getGameState(double &prob)
 			{
 				card a, b, c;
 				//##//X\//
-				((HeartsCardPlayer*)cgs->getPlayer(x))->selectPassCards(passDir, a, b, c);
+				SelectPassCards(cgs->getPlayer(x), passDir, a, b, c);
 				count++;
 				cgs->passes[x].push_back(a);
 				cgs->UntakeCard(x, a);
@@ -3408,7 +3420,7 @@ GameState *advancedIIHeartsState::getGameState(double &prob)
 			{
 				card a, b, c;
 				//##//X\//
-				((HeartsCardPlayer*)cgs->getPlayer(x))->selectPassCards(passDir, a, b, c);
+				SelectPassCards(cgs->getPlayer(x), passDir, a, b, c);
 				count++;
 				cgs->passes[x].push_back(a);
 				cgs->UntakeCard(x, a);
@@ -3760,7 +3772,7 @@ GameState *simpleIIHeartsState::getGameState(double &prob)
 			{
 				card a, b, c;
 				//##//X\//
-				((HeartsCardPlayer*)cgs->getPlayer(x))->selectPassCards(passDir, a, b, c);
+				SelectPassCards(cgs->getPlayer(x), passDir, a, b, c);
 				count++;
 				cgs->passes[x].push_back(a);
 				cgs->UntakeCard(x, a);
